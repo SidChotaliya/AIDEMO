@@ -1,0 +1,63 @@
+@use 'styles/vars' as *;
+
+.price-bar {
+  background: var(--price-bar-bg);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.price-bar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.prices {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.price-item {
+  font-size: 0.875rem;
+  color: var(--price-bar-text);
+  .price-value {
+    margin-left: 0.25rem;
+    &.up {
+      color: var(--price-up);
+    }
+  }
+  .trend {
+    margin-left: 0.25rem;
+    font-size: 0.65rem;
+    &.up {
+      color: var(--price-up);
+    }
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 1.25rem;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--price-bar-text);
+  .icon {
+    font-size: 1rem;
+    &.lightning {
+      color: #ea580c;
+    }
+    &.lock {
+      opacity: 0.8;
+    }
+  }
+}

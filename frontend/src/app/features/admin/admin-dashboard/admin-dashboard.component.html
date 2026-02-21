@@ -1,0 +1,204 @@
+<div class="admin-dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>👑 Admin Analytics Dashboard</h1>
+    <p class="subtitle">Comprehensive platform insights and performance metrics</p>
+  </div>
+
+  <!-- Error State -->
+  @if (error()) {
+    <div class="error-banner">{{ error() }}</div>
+  }
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <p>Loading dashboard data...</p>
+    </div>
+  }
+
+  <!-- Main Content -->
+  @if (!isLoading() && dashboardStats()) {
+    <div class="dashboard-content">
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon">👥</div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Users</span>
+            <span class="kpi-value">{{ dashboardStats()!.totalUsers }}</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">📊</div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Activities</span>
+            <span class="kpi-value">{{ dashboardStats()!.totalActivities }}</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">✅</div>
+          <div class="kpi-content">
+            <span class="kpi-label">Scan Success Rate</span>
+            <span class="kpi-value">
+              {{
+                dashboardStats()!.scanResults[0]?.count || 0
+                  | number: '1.0-0'
+              }}
+            </span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">⚠️</div>
+          <div class="kpi-content">
+            <span class="kpi-label">Fraud Flagged</span>
+            <span class="kpi-value">
+              {{ getScanResultCount('Fraud Flagged') | number: '1.0-0' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Box Grid -->
+      <div class="bento-grid">
+        <!-- Services Distribution -->
+        <div class="bento-card tall">
+          <h3>Service Distribution</h3>
+          <div class="service-grid">
+            @for (service of dashboardStats()!.services; track service.name) {
+              <div class="service-item">
+                <div class="service-header">
+                  <span class="service-name">{{ service.name }}</span>
+                  <span class="service-percentage">{{ service.percentage }}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div
+                    class="progress-fill"
+                    [style.width.%]="service.percentage"
+                  ></div>
+                </div>
+                <span class="service-count">{{ service.count }} activities</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Scan Results Summary -->
+        <div class="bento-card">
+          <h3>Scan Results</h3>
+          <div class="scan-results">
+            @for (result of dashboardStats()!.scanResults; track result.name) {
+              <div class="result-item">
+                <span class="result-name">{{ result.name }}</span>
+                <span class="result-count">{{ result.count }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Daily Trends -->
+        <div class="bento-card wide">
+          <h3>Activity Trends (Last 30 Days)</h3>
+          <div class="trends-chart">
+            @for (
+              trend of dashboardStats()!.dailyTrends;
+              track trend.date
+            ) {
+              <div class="trend-bar">
+                <div
+                  class="bar"
+                  [style.height.%]="
+                    (trend.total_activities / 20) * 100
+                  "
+                  [title]="trend.total_activities + ' activities on ' + trend.date"
+                ></div>
+                <span class="bar-label">{{ trend.date | slice: 5 }}</span>
+              </div>
+            }
+          </div>
+          <div class="trends-legend">
+            <span class="log">📍 Peak activity days shown above</span>
+          </div>
+        </div>
+
+        <!-- User Growth -->
+        <div class="bento-card">
+          <h3>User Growth</h3>
+          <div class="growth-list">
+            @for (growth of dashboardStats()!.userGrowth; track growth.date) {
+              <div class="growth-item">
+                <span class="growth-date">{{ growth.date }}</span>
+                <span class="growth-badge">+{{ growth.new_users }}</span>
+              </div>
+            }
+            @if (dashboardStats()!.userGrowth.length === 0) {
+              <p class="empty-state">No new users in the last 30 days</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activities -->
+      <div class="activities-section">
+        <h2>📜 Recent User Activities</h2>
+        <div class="activities-table-wrapper">
+          <table class="activities-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Service</th>
+                <th>Scan Result</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (
+                activity of dashboardStats()!.recentActivities;
+                track activity.id
+              ) {
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <span class="avatar">{{ getInitials(activity.full_name) }}</span>
+                      <div class="user-info">
+                        <span class="user-name">{{ activity.full_name }}</span>
+                        <span class="user-email">{{ activity.email }}</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span
+                      class="service-badge"
+                      [ngClass]="getServiceBadgeClass(activity.service_type)"
+                    >
+                      {{ activity.service_type }}
+                    </span>
+                  </td>
+                  <td>
+                    @if (activity.scan_result) {
+                      <span
+                        class="status-badge"
+                        [ngClass]="getStatusBadgeClass(activity.scan_result)"
+                      >
+                        {{ activity.scan_result }}
+                      </span>
+                    } @else {
+                      <span class="status-badge status-default">N/A</span>
+                    }
+                  </td>
+                  <td class="timestamp">
+                    {{ activity.created_at | date: 'short' }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  }
+</div>

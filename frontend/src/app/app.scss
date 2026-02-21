@@ -1,0 +1,6 @@
+.main-content {
+  min-height: calc(100vh - 64px - 52px);
+  flex: 1;
+  background: var(--main-bg);
+  color: var(--footer-text);
+}

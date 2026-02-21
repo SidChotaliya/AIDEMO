@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Environment variables (Secrets)
+.env
+*.local
+
+# OS junk
+.DS_Store
+Thumbs.db

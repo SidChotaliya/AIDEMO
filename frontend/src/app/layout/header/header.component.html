@@ -1,0 +1,77 @@
+<header class="header" (click)="closeDropdowns()">
+  <div class="header-inner">
+    <a routerLink="/" class="logo" (click)="$event.stopPropagation()">
+      <span class="logo-main">AUGMONT</span>
+      <span class="logo-line"></span>
+      <span class="logo-tagline">GOLD FOR ALL</span>
+    </a>
+
+    <nav class="nav">
+      @for (item of navItems; track item.label) {
+        <div class="nav-item-container">
+          @if (item.children?.length) {
+            <div class="nav-item dropdown" (click)="$event.stopPropagation(); toggleDropdown(item.label)">
+              <button type="button" class="nav-link">
+                {{ item.label }}
+                <span class="chevron">&#9660;</span>
+              </button>
+            </div>
+          } @else {
+            <div class="nav-item">
+              @if (item.route) {
+                <a [routerLink]="item.route" routerLinkActive="active" class="nav-link">{{ item.label }}</a>
+              } @else {
+                <a [href]="item.href || '#'" class="nav-link">{{ item.label }}</a>
+              }
+            </div>
+          }
+
+          @if (item.children?.length && openDropdown() === item.label) {
+            <div class="dropdown-pane" @dropdownAnimation (click)="$event.stopPropagation()">
+              @for (child of item.children; track child.label) {
+                @if (child.route) {
+                  <a [routerLink]="child.route" class="child-link" (click)="closeDropdowns()">{{ child.label }}</a>
+                } @else {
+                  <a [href]="child.href || '#'" class="child-link">{{ child.label }}</a>
+                }
+              }
+            </div>
+          }
+        </div>
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button (click)="theme.toggleTheme(); $event.stopPropagation()" class="theme-btn">
+        @if (theme.darkMode()) {
+          <i class="sun-icon">☀️</i> 
+        } @else {
+          <i class="moon-icon">🌙</i>
+        }
+      </button>
+
+      <div class="user-menu-wrap" (click)="$event.stopPropagation()">
+        <button type="button" class="user-trigger" (click)="userMenuOpen.set(!userMenuOpen())">
+          <span class="user-avatar">{{ getInitial() }}</span>
+          <span class="user-label">{{ getUserLabel() }}</span>
+          <span class="chevron">&#9660;</span>
+        </button>
+        
+        @if (userMenuOpen()) {
+          <div class="user-dropdown">
+            @if (isLoggedIn()) {
+              <a routerLink="/" (click)="closeDropdowns()">Dashboard</a>
+              @if (user()?.role === 'admin') {
+                <a routerLink="/admin" (click)="closeDropdowns()" class="admin-link">👑 Admin Dashboard</a>
+              }
+              <button type="button" (click)="auth.logout(); closeDropdowns()">Sign out</button>
+            } @else {
+              <a routerLink="/login" (click)="closeDropdowns()">Sign in</a>
+              <a routerLink="/signup" (click)="closeDropdowns()">Sign up</a>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</header>

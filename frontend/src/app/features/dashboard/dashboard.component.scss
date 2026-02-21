@@ -1,0 +1,22 @@
+@use 'styles/vars' as *;
+
+.dashboard {
+  padding: 2rem 1.5rem;
+}
+
+.main {
+  max-width: 720px;
+  margin: 0 auto;
+  h1 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--footer-heading);
+    margin: 0 0 0.5rem 0;
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--footer-text);
+    margin: 0;
+  }
+}

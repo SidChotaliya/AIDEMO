@@ -1,0 +1,70 @@
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a routerLink="/" class="logo">
+          <span class="logo-main">AUGMONT</span>
+          <span class="logo-tagline">GOLD FOR ALL</span>
+        </a>
+        <p class="cin">CIN: {{ cin }}</p>
+        <p class="app-download">Download the app by clicking the link below</p>
+        <div class="app-buttons">
+          <a href="#" class="app-btn" aria-label="Get it on Google Play">Get it on Google Play</a>
+          <a href="#" class="app-btn" aria-label="Download on the App Store">Download on the App Store</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Products</h3>
+        <ul>
+          @for (item of products; track item.label) {
+            <li>
+              @if (item.route) {
+                <a [routerLink]="item.route">{{ item.label }}</a>
+              } @else {
+                <a [href]="item.href">{{ item.label }}</a>
+              }
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Services</h3>
+        <ul>
+          @for (item of services; track item.label) {
+            <li><a [href]="item.href">{{ item.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Company</h3>
+        <ul>
+          @for (item of company; track item.label) {
+            <li><a [href]="item.href">{{ item.label }}</a></li>
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col footer-social">
+        <h3 class="footer-heading">Follow Us On</h3>
+        <div class="social-icons">
+          @for (s of social; track s.label) {
+            <a [href]="s.href" [attr.aria-label]="s.label">{{ s.label }}</a>
+          }
+        </div>
+        <a href="#" class="contact-btn">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <p class="company-name">{{ companyName }}</p>
+      <p class="company-former">{{ companyFormer }}</p>
+      <p class="registered-office">Registered Office: {{ registeredOffice }}</p>
+      <p class="copyright">Copyright &#169; 2026 Augmont Enterprises Limited | All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
